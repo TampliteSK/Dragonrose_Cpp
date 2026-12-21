@@ -42,7 +42,8 @@ int evaluate_pos(const Board& pos) {
         count_bits(pos.occupancies[BOTH]) - pos.piece_num[wP] - pos.piece_num[bP] < 8;
     if (is_TB_endgame && count_bits(pawns) == 0) {
         if (check_material_draw(pos, phase)) {
-            return endgame_noise(pos.hash_key % UINT32_MAX, 3);
+            // return endgame_noise(pos.hash_key % UINT32_MAX, 3);
+            return 0;
         }
     }
 
